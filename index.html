@@ -1,0 +1,1245 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>bareboo.buy — одежда с душой</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600&display=swap" rel="stylesheet" />
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #141414;
+            color: #e8e0da;
+            line-height: 1.5;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .header {
+            padding: 16px 0;
+            border-bottom: 1px solid #2a2a2a;
+            background-color: #1a1a1a;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            backdrop-filter: blur(8px);
+            background-color: rgba(26, 26, 26, 0.92);
+        }
+
+        .header-inner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: nowrap;
+            gap: 16px;
+        }
+
+        .logo-text {
+            font-size: 26px;
+            font-weight: 600;
+            letter-spacing: -0.5px;
+            color: #e8e0da;
+            white-space: nowrap;
+            flex-shrink: 0;
+        }
+
+        .logo-text span {
+            color: #90716e;
+            font-weight: 300;
+        }
+
+        .header-nav {
+            display: flex;
+            align-items: center;
+            gap: 24px;
+            flex-wrap: nowrap;
+        }
+
+        .header-nav a {
+            color: #b0a69e;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 400;
+            transition: 0.2s ease;
+            position: relative;
+            white-space: nowrap;
+        }
+
+        .header-nav a::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: #90716e;
+            transition: width 0.3s ease;
+        }
+
+        .header-nav a:hover {
+            color: #e8e0da;
+        }
+
+        .header-nav a:hover::after {
+            width: 100%;
+        }
+
+        .header-btn {
+            background: #90716e;
+            color: #fff;
+            padding: 10px 28px;
+            border-radius: 40px;
+            font-size: 14px;
+            font-weight: 500;
+            border: none;
+            cursor: pointer;
+            transition: 0.25s ease;
+            text-decoration: none;
+            display: inline-block;
+            white-space: nowrap;
+            flex-shrink: 0;
+            box-shadow: 0 2px 16px rgba(144, 113, 110, 0.15);
+        }
+
+        .header-btn:hover {
+            background: #462725;
+            transform: scale(1.04);
+            box-shadow: 0 4px 24px rgba(144, 113, 110, 0.3);
+        }
+
+        .burger-btn {
+            display: none;
+            flex-direction: column;
+            justify-content: space-between;
+            width: 30px;
+            height: 22px;
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 0;
+            flex-shrink: 0;
+            margin-left: auto;
+        }
+
+        .burger-btn span {
+            display: block;
+            width: 100%;
+            height: 2px;
+            background: #e8e0da;
+            border-radius: 2px;
+            transition: 0.3s ease;
+            transform-origin: center;
+        }
+
+        .burger-btn.active span:nth-child(1) {
+            transform: translateY(10px) rotate(45deg);
+        }
+
+        .burger-btn.active span:nth-child(2) {
+            opacity: 0;
+            transform: scaleX(0);
+        }
+
+        .burger-btn.active span:nth-child(3) {
+            transform: translateY(-10px) rotate(-45deg);
+        }
+
+        .mobile-menu {
+            position: fixed;
+            top: 0;
+            right: -320px;
+            width: 300px;
+            height: 100vh;
+            background: #1a1a1a;
+            border-left: 1px solid #2a2a2a;
+            padding: 80px 32px 32px;
+            transition: right 0.35s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            z-index: 999;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .mobile-menu.open {
+            right: 0;
+        }
+
+        .mobile-menu a {
+            color: #b0a69e;
+            text-decoration: none;
+            font-size: 18px;
+            font-weight: 400;
+            padding: 12px 0;
+            border-bottom: 1px solid #2a2a2a;
+            transition: 0.2s ease;
+        }
+
+        .mobile-menu a:hover {
+            color: #e8e0da;
+            padding-left: 8px;
+        }
+
+        .mobile-menu .mobile-tg-btn {
+            margin-top: 16px;
+            background: #90716e;
+            color: #fff;
+            padding: 14px 24px;
+            border-radius: 40px;
+            text-align: center;
+            font-size: 16px;
+            font-weight: 500;
+            border-bottom: none;
+            transition: 0.25s ease;
+        }
+
+        .mobile-menu .mobile-tg-btn:hover {
+            background: #462725;
+            padding-left: 24px;
+        }
+
+        .menu-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.6);
+            opacity: 0;
+            visibility: hidden;
+            transition: 0.35s ease;
+            z-index: 998;
+        }
+
+        .menu-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .hero {
+            padding: 80px 0 70px;
+            text-align: center;
+            background: #1a1a1a;
+            border-radius: 0 0 40px 40px;
+            border-bottom: 1px solid #2a2a2a;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -30%;
+            right: -10%;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(144, 113, 110, 0.06) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+
+        .hero h1 {
+            font-size: 44px;
+            font-weight: 300;
+            max-width: 800px;
+            margin: 0 auto 20px;
+            letter-spacing: -0.5px;
+            line-height: 1.15;
+            color: #e8e0da;
+            position: relative;
+        }
+
+        .hero h1 strong {
+            font-weight: 600;
+            color: #fff;
+        }
+
+        .hero p {
+            font-size: 19px;
+            color: #b0a69e;
+            max-width: 600px;
+            margin: 0 auto 30px;
+            font-weight: 300;
+            position: relative;
+        }
+
+        .hero .tagline {
+            display: inline-block;
+            background: #2a2a2a;
+            padding: 12px 32px;
+            border-radius: 60px;
+            font-size: 15px;
+            font-weight: 500;
+            color: #e8e0da;
+            border: 1px solid #3a3e3f;
+            position: relative;
+            transition: 0.3s ease;
+        }
+
+        .hero .tagline:hover {
+            border-color: #90716e;
+            transform: scale(1.02);
+        }
+
+        .catalog-section {
+            padding: 60px 0 30px;
+        }
+
+        .section-title {
+            font-size: 30px;
+            font-weight: 500;
+            margin-bottom: 8px;
+            letter-spacing: -0.3px;
+            color: #e8e0da;
+        }
+
+        .section-sub {
+            color: #90716e;
+            margin-bottom: 40px;
+            font-weight: 300;
+            border-left: 3px solid #90716e;
+            padding-left: 15px;
+        }
+
+        .catalog-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 24px;
+        }
+
+        .catalog-item {
+            background: #1a1a1a;
+            border-radius: 20px;
+            padding: 30px 20px 25px;
+            border: 1px solid #2a2a2a;
+            text-align: center;
+            transition: 0.3s ease;
+            cursor: default;
+        }
+
+        .catalog-item:hover {
+            border-color: #90716e;
+            transform: translateY(-6px);
+            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.3);
+        }
+
+        .catalog-item .icon-wrap {
+            width: 56px;
+            height: 56px;
+            margin: 0 auto 14px;
+            background: #141414;
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: 0.3s ease;
+        }
+
+        .catalog-item:hover .icon-wrap {
+            background: #2a1f1e;
+            transform: scale(1.05);
+        }
+
+        .catalog-item .icon-wrap svg {
+            width: 28px;
+            height: 28px;
+            stroke: #90716e;
+            stroke-width: 1.5;
+            fill: none;
+        }
+
+        .catalog-item h4 {
+            font-size: 18px;
+            font-weight: 500;
+            margin-bottom: 4px;
+            color: #e8e0da;
+        }
+
+        .catalog-item p {
+            font-size: 14px;
+            font-weight: 300;
+            color: #90716e;
+        }
+
+        .advantages-section {
+            padding: 30px 0 50px;
+        }
+
+        .advantages-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+        }
+
+        .advantage-card {
+            background: #1a1a1a;
+            border-radius: 24px;
+            padding: 35px 28px;
+            border: 1px solid #2a2a2a;
+            transition: 0.3s ease;
+            text-align: center;
+            cursor: default;
+        }
+
+        .advantage-card:hover {
+            border-color: #90716e;
+            transform: translateY(-4px);
+            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.25);
+        }
+
+        .advantage-icon {
+            width: 60px;
+            height: 60px;
+            margin: 0 auto 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #141414;
+            border-radius: 16px;
+            transition: 0.3s ease;
+        }
+
+        .advantage-card:hover .advantage-icon {
+            background: #2a1f1e;
+        }
+
+        .advantage-icon svg {
+            width: 32px;
+            height: 32px;
+            stroke: #90716e;
+            stroke-width: 1.5;
+            fill: none;
+        }
+
+        .advantage-card h3 {
+            font-size: 20px;
+            font-weight: 500;
+            margin-bottom: 10px;
+            color: #e8e0da;
+        }
+
+        .advantage-card p {
+            font-size: 15px;
+            font-weight: 300;
+            color: #b0a69e;
+            line-height: 1.6;
+        }
+
+        .reviews-section {
+            padding: 40px 0 60px;
+        }
+
+        .reviews-wrapper {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .reviews-track {
+            display: flex;
+            transition: transform 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            gap: 30px;
+        }
+
+        .review-card {
+            flex: 0 0 calc(50% - 15px);
+            background: #1a1a1a;
+            border-radius: 24px;
+            padding: 28px 28px 24px;
+            border: 1px solid #2a2a2a;
+            display: flex;
+            gap: 20px;
+            align-items: flex-start;
+            min-height: 180px;
+            transition: 0.3s ease;
+        }
+
+        .review-card:hover {
+            border-color: #90716e;
+        }
+
+        .review-avatar {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            overflow: hidden;
+            flex-shrink: 0;
+            background: #141414;
+            border: 2px solid #2a2a2a;
+        }
+
+        .review-avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .review-body {
+            flex: 1;
+        }
+
+        .review-stars {
+            display: flex;
+            gap: 2px;
+            margin-bottom: 6px;
+        }
+
+        .review-stars svg {
+            width: 16px;
+            height: 16px;
+            fill: #90716e;
+        }
+
+        .review-text {
+            font-size: 15px;
+            font-weight: 300;
+            color: #d4ccc6;
+            line-height: 1.6;
+            margin-bottom: 10px;
+            font-style: italic;
+        }
+
+        .review-author {
+            font-weight: 500;
+            font-size: 14px;
+            color: #e8e0da;
+        }
+
+        .review-author span {
+            font-weight: 300;
+            color: #90716e;
+            font-size: 13px;
+        }
+
+        .carousel-controls {
+            display: flex;
+            justify-content: center;
+            gap: 16px;
+            margin-top: 30px;
+        }
+
+        .carousel-btn {
+            background: #2a2a2a;
+            border: 1px solid #3a3e3f;
+            color: #e8e0da;
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            font-size: 22px;
+            cursor: pointer;
+            transition: 0.25s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .carousel-btn:hover:not(:disabled) {
+            background: #90716e;
+            border-color: #90716e;
+            color: #fff;
+            transform: scale(1.06);
+        }
+
+        .carousel-btn:disabled {
+            opacity: 0.3;
+            cursor: default;
+            pointer-events: none;
+        }
+
+        .tg-block {
+            margin: 40px 0 50px;
+            padding: 50px 40px;
+            border-radius: 40px;
+            background: linear-gradient(145deg, #2a1f1e, #1a1a1a);
+            border: 1px solid #90716e;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            transition: 0.3s ease;
+        }
+
+        .tg-block:hover {
+            border-color: #b08884;
+            box-shadow: 0 0 60px rgba(144, 113, 110, 0.06);
+        }
+
+        .tg-block::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -20%;
+            width: 300px;
+            height: 300px;
+            background: radial-gradient(circle, rgba(144, 113, 110, 0.08) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+
+        .tg-block::after {
+            content: '';
+            position: absolute;
+            bottom: -40%;
+            left: -10%;
+            width: 250px;
+            height: 250px;
+            background: radial-gradient(circle, rgba(70, 39, 37, 0.15) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+
+        .tg-block * {
+            position: relative;
+            z-index: 1;
+        }
+
+        .tg-icon {
+            width: 72px;
+            height: 72px;
+            margin: 0 auto 18px;
+            background: #90716e;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: 0.3s ease;
+        }
+
+        .tg-block:hover .tg-icon {
+            transform: scale(1.06);
+            box-shadow: 0 0 40px rgba(144, 113, 110, 0.3);
+        }
+
+        .tg-icon svg {
+            width: 38px;
+            height: 38px;
+            fill: #ffffff;
+            display: block;
+        }
+
+        .tg-block h2 {
+            font-size: 32px;
+            font-weight: 500;
+            color: #e8e0da;
+            margin-bottom: 12px;
+        }
+
+        .tg-block p {
+            font-size: 17px;
+            color: #b0a69e;
+            max-width: 500px;
+            margin: 0 auto 28px;
+            font-weight: 300;
+            line-height: 1.6;
+        }
+
+        .tg-button-main {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            background: #90716e;
+            color: #fff;
+            padding: 18px 48px;
+            border-radius: 60px;
+            font-size: 18px;
+            font-weight: 500;
+            text-decoration: none;
+            transition: 0.3s ease;
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 4px 24px rgba(144, 113, 110, 0.25);
+        }
+
+        .tg-button-main:hover {
+            background: #462725;
+            transform: scale(1.04);
+            box-shadow: 0 6px 32px rgba(144, 113, 110, 0.4);
+        }
+
+        .tg-button-main svg {
+            width: 20px;
+            height: 20px;
+            fill: currentColor;
+            flex-shrink: 0;
+        }
+
+        .about-section {
+            margin: 20px 0 30px;
+            background: #1a1a1a;
+            border-radius: 40px;
+            padding: 50px 40px;
+            border: 1px solid #2a2a2a;
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            align-items: center;
+        }
+
+        .about-text h2 {
+            font-size: 32px;
+            font-weight: 400;
+            letter-spacing: -0.3px;
+            margin-bottom: 20px;
+            color: #e8e0da;
+        }
+
+        .about-text h2 strong {
+            font-weight: 600;
+            color: #fff;
+        }
+
+        .about-text p {
+            font-size: 17px;
+            font-weight: 300;
+            color: #b0a69e;
+            max-width: 500px;
+            margin-bottom: 16px;
+            line-height: 1.6;
+        }
+
+        .about-text .signature {
+            font-weight: 400;
+            color: #90716e;
+            margin-top: 20px;
+            font-size: 15px;
+            letter-spacing: 2px;
+        }
+
+        .about-photo {
+            width: 100%;
+            aspect-ratio: 1 / 1;
+            border-radius: 28px;
+            overflow: hidden;
+            background: #141414;
+            border: 1px solid #2a2a2a;
+            transition: 0.3s ease;
+        }
+
+        .about-photo:hover {
+            border-color: #90716e;
+            transform: scale(1.01);
+        }
+
+        .about-photo img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .footer {
+            padding: 30px 0 40px;
+            border-top: 1px solid #2a2a2a;
+            margin-top: 10px;
+            text-align: center;
+            font-size: 14px;
+            color: #90716e;
+            font-weight: 300;
+        }
+
+        .footer span {
+            font-weight: 400;
+            color: #e8e0da;
+        }
+
+        .footer a {
+            color: #90716e;
+            text-decoration: none;
+            border-bottom: 1px dashed #90716e;
+            transition: 0.2s;
+        }
+
+        .footer a:hover {
+            color: #e8e0da;
+            border-bottom-color: #e8e0da;
+        }
+
+        @media (max-width: 1024px) {
+            .catalog-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .review-card {
+                flex: 0 0 calc(100% - 0px);
+            }
+        }
+
+        @media (max-width: 820px) {
+            .header-nav {
+                display: none;
+            }
+
+            .burger-btn {
+                display: flex;
+            }
+
+            .header-btn {
+                display: none;
+            }
+
+            .logo-text {
+                font-size: 22px;
+            }
+
+            .advantages-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .about-grid {
+                grid-template-columns: 1fr;
+                gap: 25px;
+            }
+
+            .about-section {
+                padding: 30px 20px;
+            }
+
+            .hero h1 {
+                font-size: 32px;
+            }
+
+            .tg-block {
+                padding: 35px 24px;
+            }
+
+            .tg-block h2 {
+                font-size: 26px;
+            }
+
+            .review-card {
+                flex-direction: column;
+                align-items: center;
+                text-align: center;
+                padding: 20px;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .advantages-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .catalog-grid {
+                grid-template-columns: 1fr 1fr;
+                gap: 16px;
+            }
+
+            .hero h1 {
+                font-size: 26px;
+            }
+
+            .hero {
+                padding: 50px 0 35px;
+            }
+
+            .section-title {
+                font-size: 24px;
+            }
+
+            .logo-text {
+                font-size: 19px;
+            }
+
+            .tg-button-main {
+                padding: 14px 28px;
+                font-size: 16px;
+                width: 100%;
+                justify-content: center;
+            }
+
+            .about-photo {
+                aspect-ratio: 1 / 1;
+            }
+
+            .carousel-btn {
+                width: 40px;
+                height: 40px;
+                font-size: 18px;
+            }
+
+            .mobile-menu {
+                width: 280px;
+                right: -290px;
+                padding: 70px 24px 24px;
+            }
+        }
+
+        @media (max-width: 420px) {
+            .logo-text {
+                font-size: 17px;
+            }
+
+            .burger-btn {
+                width: 26px;
+                height: 20px;
+            }
+
+            .mobile-menu {
+                width: 260px;
+                right: -270px;
+                padding: 60px 20px 20px;
+            }
+
+            .mobile-menu a {
+                font-size: 16px;
+                padding: 10px 0;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="header">
+        <div class="container header-inner">
+            <div class="logo-text">bareboo.<span>buy</span></div>
+
+            <nav class="header-nav">
+                <a href="#catalog">Что продаём</a>
+                <a href="#advantages">Почему мы</a>
+                <a href="#reviews">Отзывы</a>
+                <a href="#about">О нас</a>
+            </nav>
+
+            <a href="https://t.me/bareboobuy" target="_blank" class="header-btn">Связаться</a>
+
+            <button class="burger-btn" id="burgerBtn" aria-label="Открыть меню">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </header>
+
+    <div class="menu-overlay" id="menuOverlay"></div>
+
+    <nav class="mobile-menu" id="mobileMenu">
+        <a href="#catalog" class="mobile-link">Что продаём</a>
+        <a href="#advantages" class="mobile-link">Почему мы</a>
+        <a href="#reviews" class="mobile-link">Отзывы</a>
+        <a href="#about" class="mobile-link">О нас</a>
+        <a href="https://t.me/bareboobuy" target="_blank" class="mobile-tg-btn">Связаться в Telegram</a>
+    </nav>
+
+    <section class="hero" id="hero">
+        <div class="container">
+            <h1>Одежда, которая <strong>не теряется в шкафу</strong></h1>
+            <p>Мягкие ткани, удобные фасоны, цвета, которые радуют глаз.<br />Твой следующий любимый лук уже здесь.</p>
+            <div class="tagline">Листай · Смотри · Вдохновляйся</div>
+        </div>
+    </section>
+
+    <section class="catalog-section" id="catalog">
+        <div class="container">
+            <h2 class="section-title">Что мы предлагаем</h2>
+            <div class="section-sub">Всё для твоего гардероба — от базовых вещей до акцентов</div>
+
+            <div class="catalog-grid">
+                <div class="catalog-item">
+                    <div class="icon-wrap">
+                        <svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5z" /><path d="M2 17l10 5 10-5" /><path d="M2 12l10 5 10-5" /></svg>
+                    </div>
+                    <h4>Одежда</h4>
+                    <p>Свитшоты, брюки, платья, базовые вещи</p>
+                </div>
+                <div class="catalog-item">
+                    <div class="icon-wrap">
+                        <svg viewBox="0 0 24 24"><path d="M18 4H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2z" /><circle cx="12" cy="12" r="3" /><path d="M18 8h-4" /></svg>
+                    </div>
+                    <h4>Обувь</h4>
+                    <p>Кеды, босоножки, слипоны, платформы</p>
+                </div>
+                <div class="catalog-item">
+                    <div class="icon-wrap">
+                        <svg viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2" ry="2" /><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16" /></svg>
+                    </div>
+                    <h4>Аксессуары</h4>
+                    <p>Шарфы, сумки, ремни, головные уборы</p>
+                </div>
+                <div class="catalog-item">
+                    <div class="icon-wrap">
+                        <svg viewBox="0 0 24 24"><path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2z" /></svg>
+                    </div>
+                    <h4>Брендовый поиск</h4>
+                    <p>Находим лучшие вещи на Pinduoduo</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="advantages-section" id="advantages">
+        <div class="container">
+            <h2 class="section-title">Почему выбирают нас</h2>
+            <div class="section-sub">Три простые причины довериться bareboo.buy</div>
+
+            <div class="advantages-grid">
+                <div class="advantage-card">
+                    <div class="advantage-icon">
+                        <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" /><path d="M9 12l2 2 4-4" /></svg>
+                    </div>
+                    <h3>Качество, проверенное временем</h3>
+                    <p>Мы лично проверяем каждую вещь, которую предлагаем. Ткани на ощупь, швы, посадка — всё должно быть идеально.</p>
+                </div>
+                <div class="advantage-card">
+                    <div class="advantage-icon">
+                        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" /><path d="M12 6v6l4 2" /></svg>
+                    </div>
+                    <h3>Быстрая доставка</h3>
+                    <p>Работаем напрямую с поставщиками и проверенными логистическими службами. Ты получаешь заказ максимально быстро.</p>
+                </div>
+                <div class="advantage-card">
+                    <div class="advantage-icon">
+                        <svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5z" /><path d="M2 17l10 5 10-5" /><path d="M2 12l10 5 10-5" /><path d="M12 22V12" /></svg>
+                    </div>
+                    <h3>Честные цены</h3>
+                    <p>Никаких накруток. Мы находим вещи на Pinduoduo и предлагаем их по справедливой цене. Ты платишь только за качество.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="reviews-section" id="reviews">
+        <div class="container">
+            <h2 class="section-title">Наши покупатели</h2>
+            <div class="section-sub">Реальные отзывы реальных людей</div>
+
+            <div class="reviews-wrapper">
+                <div class="reviews-track" id="reviewsTrack">
+                    <div class="review-card">
+                        <div class="review-avatar"><img src="img/отзыв1.jpg" alt="Анна" /></div>
+                        <div class="review-body">
+                            <div class="review-stars">
+                                <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z" /></svg>
+                                <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z" /></svg>
+                                <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z" /></svg>
+                                <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z" /></svg>
+                                <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z" /></svg>
+                            </div>
+                            <p class="review-text">«Первый раз заказала через bareboo.buy — не пожалела! Свитшот просто невероятный, мягкий и тёплый. Обязательно вернусь за новыми вещами.»</p>
+                            <div class="review-author">Анна <span>· 2 недели назад</span></div>
+                        </div>
+                    </div>
+
+                    <div class="review-card">
+                        <div class="review-avatar"><img src="img/отзыв1.jpg" alt="Михаил" /></div>
+                        <div class="review-body">
+                            <div class="review-stars">
+                                <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z" /></svg>
+                                <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z" /></svg>
+                                <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z" /></svg>
+                                <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z" /></svg>
+                                <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z" /></svg>
+                            </div>
+                            <p class="review-text">«Кеды на платформе — восторг! Сидят идеально, кожа мягкая. Доставка пришла за 4 дня. Рекомендую всем друзьям.»</p>
+                            <div class="review-author">Михаил <span>· 1 месяц назад</span></div>
+                        </div>
+                    </div>
+
+                    <div class="review-card">
+                        <div class="review-avatar"><img src="img/отзыв1.jpg" alt="Екатерина" /></div>
+                        <div class="review-body">
+                            <div class="review-stars">
+                                <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z" /></svg>
+                                <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z" /></svg>
+                                <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z" /></svg>
+                                <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z" /></svg>
+                                <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z" /></svg>
+                            </div>
+                            <p class="review-text">«Очень нравится ассортимент bareboo. Льняные брюки — моя любовь! Сидят как влитые, цвет точно как на фото. Всё супер!»</p>
+                            <div class="review-author">Екатерина <span>· 3 недели назад</span></div>
+                        </div>
+                    </div>
+
+                    <div class="review-card">
+                        <div class="review-avatar"><img src="img/отзыв1.jpg" alt="Ольга" /></div>
+                        <div class="review-body">
+                            <div class="review-stars">
+                                <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z" /></svg>
+                                <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z" /></svg>
+                                <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z" /></svg>
+                                <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z" /></svg>
+                                <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z" /></svg>
+                            </div>
+                            <p class="review-text">«Сумка-шоппер просто огонь! Ношу каждый день — вмещается всё, качество отличное. Спасибо bareboo.buy за стильные находки.»</p>
+                            <div class="review-author">Ольга <span>· 1 неделя назад</span></div>
+                        </div>
+                    </div>
+
+                    <div class="review-card">
+                        <div class="review-avatar"><img src="img/отзыв1.jpg" alt="Дмитрий" /></div>
+                        <div class="review-body">
+                            <div class="review-stars">
+                                <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z" /></svg>
+                                <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z" /></svg>
+                                <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z" /></svg>
+                                <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z" /></svg>
+                                <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z" /></svg>
+                            </div>
+                            <p class="review-text">«Отличный магазин! Заказывал свитшот и брюки — всё пришло в идеальном состоянии. Качество на высоте, буду заказывать ещё.»</p>
+                            <div class="review-author">Дмитрий <span>· 2 месяца назад</span></div>
+                        </div>
+                    </div>
+
+                    <div class="review-card">
+                        <div class="review-avatar"><img src="img/отзыв1.jpg" alt="Мария" /></div>
+                        <div class="review-body">
+                            <div class="review-stars">
+                                <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z" /></svg>
+                                <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z" /></svg>
+                                <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z" /></svg>
+                                <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z" /></svg>
+                                <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z" /></svg>
+                            </div>
+                            <p class="review-text">«Очень довольна покупками! Вещи сидят идеально, ткани приятные. Доставка быстрая. Теперь только к вам!»</p>
+                            <div class="review-author">Мария <span>· 2 недели назад</span></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="carousel-controls">
+                <button class="carousel-btn" id="prevBtn" disabled>‹</button>
+                <button class="carousel-btn" id="nextBtn">›</button>
+            </div>
+        </div>
+    </section>
+
+    <div class="container">
+        <div class="tg-block">
+            <div class="tg-icon">
+                <svg viewBox="0 0 24 24">
+                    <path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/>
+                </svg>
+            </div>
+            <h2>Будь в курсе новинок</h2>
+            <p>Подписывайся на наш Telegram-канал, чтобы первым узнавать о поступлениях, акциях и эксклюзивных предложениях.</p>
+            <a href="https://t.me/bareboobuy" target="_blank" class="tg-button-main">
+                Перейти в Telegram
+                <svg viewBox="0 0 24 24">
+                    <path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/>
+                </svg>
+            </a>
+        </div>
+    </div>
+
+    <div class="container" id="about">
+        <div class="about-section">
+            <div class="about-grid">
+                <div class="about-text">
+                    <h2>Мы любим вещи, в которых <strong>есть душа</strong></h2>
+                    <p>В bareboo.buy мы собираем одежду, которая не теряется в шкафу. Ту, к которой тянется рука каждое утро.</p>
+                    <p>Мягкие ткани, удобные фасоны, цвета, которые радуют глаз. Мы делимся этим с тобой.</p>
+                    <p style="font-weight: 400; margin-top: 10px; color: #e8e0da;">Просто листай, смотри, вдохновляйся.</p>
+                    <div class="signature">bareboo.buy</div>
+                </div>
+                <div class="about-photo">
+                    <img src="img/barebooimg.jpg" alt="bareboo.buy" />
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <div class="container">
+            <p><span>bareboo.buy</span> — одежда с характером. <br />Находим лучшие вещи на Pinduoduo для тех, кто ценит комфорт и стиль.</p>
+            <p style="margin-top: 12px; font-size: 13px;">
+                2026 · Сделано с душой ·
+                <a href="https://t.me/bareboobuy" target="_blank">Наш Telegram</a>
+            </p>
+        </div>
+    </footer>
+
+    <script>
+        const burgerBtn = document.getElementById('burgerBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+        const menuOverlay = document.getElementById('menuOverlay');
+        const mobileLinks = document.querySelectorAll('.mobile-link');
+
+        function toggleMenu() {
+            burgerBtn.classList.toggle('active');
+            mobileMenu.classList.toggle('open');
+            menuOverlay.classList.toggle('active');
+            document.body.style.overflow = mobileMenu.classList.contains('open') ? 'hidden' : '';
+        }
+
+        burgerBtn.addEventListener('click', toggleMenu);
+        menuOverlay.addEventListener('click', toggleMenu);
+
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', toggleMenu);
+        });
+
+        const track = document.getElementById('reviewsTrack');
+        const prevBtn = document.getElementById('prevBtn');
+        const nextBtn = document.getElementById('nextBtn');
+
+        let currentIndex = 0;
+        let totalSlides = 0;
+        let slidesPerView = 2;
+
+        function updateCarousel() {
+            const cards = track.querySelectorAll('.review-card');
+
+            if (window.innerWidth <= 1024) {
+                slidesPerView = 1;
+            } else {
+                slidesPerView = 2;
+            }
+
+            totalSlides = cards.length;
+
+            if (currentIndex > totalSlides - slidesPerView) {
+                currentIndex = Math.max(0, totalSlides - slidesPerView);
+            }
+
+            const cardWidth = cards[0]?.offsetWidth || 0;
+            const gap = 30;
+            const slideWidth = cardWidth + gap;
+
+            const offset = currentIndex * slideWidth;
+            track.style.transform = `translateX(-${offset}px)`;
+
+            prevBtn.disabled = currentIndex === 0;
+            nextBtn.disabled = currentIndex >= totalSlides - slidesPerView;
+        }
+
+        prevBtn.addEventListener('click', () => {
+            if (currentIndex > 0) {
+                currentIndex--;
+                updateCarousel();
+            }
+        });
+
+        nextBtn.addEventListener('click', () => {
+            if (currentIndex < totalSlides - slidesPerView) {
+                currentIndex++;
+                updateCarousel();
+            }
+        });
+
+        let resizeTimer;
+        window.addEventListener('resize', () => {
+            clearTimeout(resizeTimer);
+            resizeTimer = setTimeout(updateCarousel, 200);
+        });
+
+        setTimeout(updateCarousel, 150);
+    </script>
+
+</body>
+</html>
